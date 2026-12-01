@@ -5,8 +5,9 @@ from collections.abc import AsyncIterator
 from contextlib import asynccontextmanager
 from pathlib import Path
 from typing import Annotated
+from uuid import uuid4
 
-from fastapi import Depends, FastAPI, HTTPException, Request, Response
+from fastapi import BackgroundTasks, Depends, FastAPI, HTTPException, Request, Response
 from fastapi.responses import JSONResponse
 from pydantic import JsonValue
 
@@ -18,7 +19,10 @@ from backend.decisions import (
     pay,
     record_decision,
     sign_off,
+    start,
+    timestamp,
 )
+from backend.runs import activity, event, execute
 from backend.store import INSTRUCTIONS, Record, Store
 
 
@@ -27,6 +31,14 @@ async def lifespan(application: FastAPI) -> AsyncIterator[None]:
     path = Path(os.getenv("UNDERCOVER_DB", "undercover.sqlite3"))
     application.state.store = Store(path)
     application.state.store.seed()
+    with application.state.store.connect() as db:
+        db.execute(
+            """INSERT INTO activity (claim_id, timestamp, message)
+            SELECT id, ?, 'Run interrupted. Run the agent again.'
+            FROM claims WHERE state = 'in_progress'""",
+            (timestamp(),),
+        )
+        db.execute("UPDATE claims SET state = 'waiting' WHERE state = 'in_progress'")
     yield
 
 
@@ -105,6 +117,7 @@ def approve_payment(claim_id: str, handler: SignOff, db: Database) -> Response:
         sign_off(db, claim_id, handler)
     except ValueError as error:
         raise HTTPException(422, str(error)) from error
+    event(db, claim_id, "Handler signed off")
     return Response(status_code=204)
 
 
@@ -115,4 +128,23 @@ def simulate_payment(claim_id: str, payment: Payment, db: Database) -> Response:
     """Simulate payment of the exact approved amount."""
     get_claim(claim_id, db)
     pay(db, claim_id, payment)
+    event(db, claim_id, "Payment simulated")
     return Response(status_code=204)
+
+
+@app.post("/api/claims/{claim_id}/run", operation_id="start_claim_run", status_code=202)
+def run_claim(claim_id: str, tasks: BackgroundTasks, db: Database) -> dict[str, str]:
+    """Start an agent run for a waiting claim."""
+    get_claim(claim_id, db)
+    start(db, claim_id)
+    run_id = str(uuid4())
+    event(db, claim_id, "Agent started")
+    tasks.add_task(execute, db, claim_id, run_id)
+    return {"run_id": run_id, "state": "in_progress"}
+
+
+@app.get("/api/claims/{claim_id}/activity", operation_id="list_claim_activity")
+def claim_activity(claim_id: str, db: Database) -> list[Record]:
+    """List claim milestones in order."""
+    get_claim(claim_id, db)
+    return activity(db, claim_id)
