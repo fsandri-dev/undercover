@@ -1,10 +1,7 @@
 # Status
 
-A hello-world skeleton with every check in place:
+Phase 1 complete: the backend seeds 25 claims into SQLite and exposes the
+queue, claim details, policy wording, handlers, and read-only instructions.
+The agent and dashboard still show the skeleton workflow.
 
-- `backend/`: one route, `GET /api/health`
-- `agent/`: the entry point `run(claim_id, thread_id)`, with one tool that calls the health route
-- `dashboard/`: one page that shows whether the backend is up
-- `e2e/`: one test of that page
-
-Nothing of UnderCover is built yet. Update this file as you build.
+Run `npm run dev` for the local server and dashboard. `npm run check` passed.
