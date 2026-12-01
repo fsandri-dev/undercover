@@ -53,6 +53,10 @@ class Store:
                 );
                 """)
             db.execute("BEGIN IMMEDIATE")
+            columns = {row["name"] for row in db.execute("PRAGMA table_info(claims)")}
+            for name in ("decision", "handler_id", "signed_at", "paid_at"):
+                if name not in columns:
+                    db.execute(f"ALTER TABLE claims ADD COLUMN {name} TEXT")  # noqa: S608
             if db.execute("SELECT 1 FROM reference LIMIT 1").fetchone():
                 return
             db.executemany("INSERT INTO reference VALUES (?, ?)", references())
@@ -81,7 +85,14 @@ class Store:
             if row is None:
                 return None
             detail = cast(Record, json.loads(row["detail"]))
-            return {**detail, "state": row["state"]}
+            return {
+                **detail,
+                "state": row["state"],
+                "decision": json.loads(row["decision"]) if row["decision"] else None,
+                "handler_id": row["handler_id"],
+                "signed_at": row["signed_at"],
+                "paid_at": row["paid_at"],
+            }
 
     def reference(self, key: str) -> JsonValue:
         with self.connect() as db:
