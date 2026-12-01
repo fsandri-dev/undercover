@@ -172,6 +172,30 @@ summary {
   font-weight: 600;
 }
 
+button,
+select {
+  font: inherit;
+  border-radius: 0.6rem;
+  padding: 0.5rem 0.85rem;
+}
+
+button {
+  border: 0;
+  background: #06d6a0;
+  color: #073b4c;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+button:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.controls button {
+  margin: 0.4rem;
+}
+
 @media (max-width: 40rem) {
   .queue-row {
     grid-template-columns: minmax(0, 1fr) auto;

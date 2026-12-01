@@ -1,5 +1,6 @@
 import { type ReactNode } from "react";
 import { type Detail, type State, labels, money, useRead } from "./api";
+import { Actions, ActivityLog, pollInterval } from "./Workflow";
 import "./style.css";
 
 function Page({ children }: { readonly children: ReactNode }) {
@@ -175,8 +176,9 @@ function Evidence({ detail }: { readonly detail: Detail }) {
 }
 
 function ClaimPage({ id }: { readonly id: string }) {
-  const { data, error } = useRead(`claims/${encodeURIComponent(id)}`);
-  if (error) return <p role="alert">Could not load this claim.</p>;
+  const path = `claims/${encodeURIComponent(id)}`;
+  const { data, error } = useRead("claim", path, pollInterval);
+  if (error && !data) return <p role="alert">Could not load this claim.</p>;
   if (!data) return <p role="status">Loading claim…</p>;
   return (
     <>
@@ -188,7 +190,10 @@ function ClaimPage({ id }: { readonly id: string }) {
         <Badge state={data.state} />
         <span className="mono">{money(data.claim.amount_claimed)} claimed</span>
       </div>
+      {error && <p role="alert">Could not refresh this claim. Retrying…</p>}
+      <Actions path={path} detail={data} />
       <DecisionSummary detail={data} />
+      <ActivityLog path={path} />
       <Evidence detail={data} />
     </>
   );

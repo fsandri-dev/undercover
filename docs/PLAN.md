@@ -41,9 +41,9 @@ Use React, Vite and strict TypeScript for the queue, claim details, and read-onl
 
 Add **Run agent** to waiting claims and poll the backend for status and activity while work is in progress. For a large approval, show the amount and require a handler selection and explicit confirmation. After sign-off, the dashboard calls the separate simulated payment operation and shows the result or a retry action. Refreshing the page reads what is already stored rather than starting work again.
 
-- [ ] With a controlled stub run, use Playwright MCP to start a claim, see it move from **Waiting** to **In progress**, observe the activity list update before completion, then confirm **Decided** shows the decision, explanation, policy citation, and simulated payment where applicable.
-- [ ] With a stub approval above $1,000, use Playwright MCP to confirm **Waiting for sign-off** shows the exact amount and no payment. Choose a handler, confirm, and verify **Decided** shows the recorded sign-off and one simulated payment after reload.
-- [ ] `npm run e2e` passes against an isolated test database and stub model, covering under-limit approval, above-limit sign-off, decline, referral, and retry after a failed run. Declines and referrals show no payout or sign-off action. No test requires a key or contacts OpenRouter.
+- [x] With a controlled stub run, use Playwright MCP to start a claim, see it move from **Waiting** to **In progress**, observe the activity list update before completion, then confirm **Decided** shows the decision, explanation, policy citation, and simulated payment where applicable.
+- [x] With a stub approval above $1,000, use Playwright MCP to confirm **Waiting for sign-off** shows the exact amount and no payment. Choose a handler, confirm, and verify **Decided** shows the recorded sign-off and one simulated payment after reload.
+- [x] `npm run e2e` passes against an isolated test database and stub model, covering under-limit approval, above-limit sign-off, decline, referral, and retry after a failed run. Declines and referrals show no payout or sign-off action. No test requires a key or contacts OpenRouter.
 
 ## Phase 6 — Verify the pilot and prepare the accuracy review
 
