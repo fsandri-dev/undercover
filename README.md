@@ -8,6 +8,19 @@ Welcome to the most substantive commercial project I've ever made on any course!
 
 This is the repo that accompanies the course. UnderCover is a fictional travel insurer. Over the three weeks we build its claims platform and an AI agent that handles claims, and in Week 3 we deploy it all to AWS.
 
+### Run the claims pilot
+
+With Python 3.12, uv, and Node 26 installed, run `uv sync`, `npm install`, and
+`npm run dev`. Open [the claims dashboard](http://localhost:5173).
+Set `OPENROUTER_API_KEY` in `.env` to run the agent; optionally set `MODEL_NAME`
+to choose a different OpenRouter model. Open a waiting claim, select **Run
+agent**, and watch the activity and decision. For an approval over $1,000,
+choose a handler and confirm sign-off before simulated payment.
+
+Run `npm run check` to test the workflow without a key or a live model. The
+pilot has no sign-in, customer messages, real payments, or claims manual.
+See [pilot status and accuracy review](docs/STATUS.md).
+
 _If you're looking at this in VS Code or Cursor, right-click `README.md` in the Explorer on the left and choose **Open Preview** to see it formatted._
 
 ## Key links

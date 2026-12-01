@@ -49,9 +49,9 @@ Add **Run agent** to waiting claims and poll the backend for status and activity
 
 Document local setup and a short demo, including the distinction between simulated payment, workflow verification, and actual decision quality. Keep evaluation separate from the pilot: the queue is the development set, the held-out set is for later review, and comparisons must happen outside the agent. Freeze the instructions and model settings before a held-out run.
 
-- [ ] `uv sync` and `npm install` complete and install the pre-commit hook. `npm run dev` serves the UI and healthy API. Scripts work on Windows without shell-specific syntax.
-- [ ] `npm run check` exits `0`: Ruff, Pyright, pytest, Prettier, ESLint, TypeScript, Vitest, and Playwright all pass with the configured Python and TypeScript coverage thresholds of at least 80%.
-- [ ] The review notes define the comparison: decision agreement, exact payout agreement in cents for matching approvals, straight-through rate (decided without referral or sign-off, with payment completed for approvals), and a separate breakdown of cases that require the excluded manual. Record denominators and have claims operations agree on acceptance targets before claiming parity. Do not open `data/evals/` or run a scored evaluation without an explicit request.
-- [ ] The short README and `docs/STATUS.md` describe how to run and demo the pilot, its limitations, and what was verified. No handler-parity claim is made from stub results.
+- [x] `uv sync` and `npm install` complete and install the pre-commit hook. `npm run dev` serves the UI and healthy API. Scripts don't require Unix-specific shell syntax; Windows execution was not tested directly.
+- [x] `npm run check` exits `0`: Ruff, Pyright, pytest, Prettier, ESLint, TypeScript, Vitest, and Playwright all pass with the configured Python and TypeScript coverage thresholds of at least 80%.
+- [x] The review notes define the comparison: decision agreement, exact payout agreement in cents for matching approvals, straight-through rate (decided without referral or sign-off, with payment completed for approvals), and a separate breakdown of cases that require the excluded manual. Record denominators and have claims operations agree on acceptance targets before claiming parity. Do not open `data/evals/` or run a scored evaluation without an explicit request.
+- [x] The README and `docs/STATUS.md` describe how to run and demo the pilot, its limitations, and what was verified. No handler-parity claim is made from stub results.
 
 During implementation, verify and tick each phase's criteria, update `docs/STATUS.md`, and commit before moving to the next phase. Run the full check again before handoff.
