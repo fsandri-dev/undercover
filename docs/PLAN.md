@@ -33,9 +33,9 @@ Keep the single LangChain entry point `run(claim_id, thread_id)` and the existin
 
 Use React, Vite and strict TypeScript for the queue, claim details, and read-only instructions. Follow `docs/BRAND.md`: use the specified fonts and colors, rounded surfaces, plain labels, and US dollar formatting. Show decision and payment separately so an approved claim is not mistaken for a paid claim.
 
-- [ ] With `npm run dev` running against a fresh database, open `/` with the Playwright MCP server. Verify that 25 claims appear, a row opens `/claims/{claim_id}`, and the detail shows the story, items, documents, customer history, policy/plan, and decision or an explicit waiting state.
-- [ ] In Playwright MCP, open `/instructions` and check that its text matches the API, with no edit control. Check desktop and narrow layouts for readable labels and no horizontal page overflow; queue states are recognizable without color.
-- [ ] Vitest covers loading, empty and error states, the four queue labels, and USD formatting (for example, `125000` cents displays as `$1,250.00`).
+- [x] With `npm run dev` running against a fresh database, open `/` with the Playwright MCP server. Verify that 25 claims appear, a row opens `/claims/{claim_id}`, and the detail shows the story, items, documents, customer history, policy/plan, and decision or an explicit waiting state.
+- [x] In Playwright MCP, open `/instructions` and check that its text matches the API, with no edit control. Check desktop and narrow layouts for readable labels and no horizontal page overflow; queue states are recognizable without color.
+- [x] Vitest covers loading, empty and error states, the four queue labels, and USD formatting (for example, `125000` cents displays as `$1,250.00`).
 
 ## Phase 5 — Connect the handler workflow end to end
 
